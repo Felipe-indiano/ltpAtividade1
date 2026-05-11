@@ -16,7 +16,7 @@ while(acao == 0){
         0 - Sair
         `))
 
-    if(acao == 1){
+    if(acao != 1){
         let titulo = prompt(`Qual o título do livro: `);
         let autor = prompt(`Qual o nome do autor: `)
         let genero = prompt(`Qual o gênero do livro: `)
@@ -60,7 +60,7 @@ while(acao == 0){
             if(!isNaN(NovoAnoPub) && NovoAnoPub >= 0){
                 livros[indiceLivroAlterar].anoPub = NovoAnoPub
             }
-            if(!isNaN(NovoNumPaginas) && NovoAnoPub > 0){
+            if(!isNaN(NovoNumPaginas) && NovoNumPaginas > 0){
                 livros[indiceLivroAlterar].numPaginas = NovoNumPaginas
             }
         }
@@ -82,7 +82,7 @@ while(acao == 0){
             }
         }
     }
-    if(acoesDisponives.includes(acao)){
+    if(!acoesDisponives.includes(acao)){
         console.log(`A entrada ${acao} é inválida tente novamente!`)
     }
 }
