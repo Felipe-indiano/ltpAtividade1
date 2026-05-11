@@ -3,7 +3,8 @@ const Livro = require('./Livro')
 
 const livros = []
 
-let acao = -1
+let acao;
+let acoesDisponives = [0, 1, 2, 3, 4]
 
 while(acao == 0){
     acao = parseInt(prompt(`
@@ -63,6 +64,26 @@ while(acao == 0){
                 livros[indiceLivroAlterar].numPaginas = NovoNumPaginas
             }
         }
+    }
+    if(acao == 4){
+        if(livros.length === 0){
+            console.log(`Não a livros cadastrados`)
+        }
+        else{
+            const auxiliar = new Livro()
+
+            let media = auxiliar.mediaNumPaginas(livros)
+            console.log(`A média de páginas entre os livro é ${media}`)
+
+            let conteiPorGenero = auxiliar.contarPorGenero(livros)
+
+            for(let genero in conteiPorGenero){
+                console.log(`${genero}: ${conteiPorGenero[genero]}`)
+            }
+        }
+    }
+    if(acoesDisponives.includes(acao)){
+        console.log(`A entrada ${acao} é inválida tente novamente!`)
     }
 }
 
