@@ -6,7 +6,7 @@ const livros = []
 let acao;
 let acoesDisponives = [0, 1, 2, 3, 4]
 
-while(acao == 0){
+while(acao != 0){
     acao = parseInt(prompt(`
         ---Biblioteca---
         1 - Cadastrar livro
@@ -16,7 +16,7 @@ while(acao == 0){
         0 - Sair
         `))
 
-    if(acao != 1){
+    if(acao == 1){
         let titulo = prompt(`Qual o título do livro: `);
         let autor = prompt(`Qual o nome do autor: `)
         let genero = prompt(`Qual o gênero do livro: `)
